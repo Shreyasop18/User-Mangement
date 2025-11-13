@@ -19,7 +19,8 @@ export default function UsersPage() {
 
   const fetchUsers = async () => {
     try {
-      const res = await fetch('http://localhost:4000/users');
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/users`);
+
       const data = await res.json();
       setUsers(data);
     } catch (err) {
@@ -34,7 +35,7 @@ export default function UsersPage() {
   const deleteUser = async (id: number) => {
     if (!confirm('Are you sure you want to delete this user?')) return;
     try {
-      const res = await fetch(`http://localhost:4000/users/${id}`, { method: 'DELETE' });
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/users/${id}`, { method: 'DELETE' });
       if (!res.ok) throw new Error('Failed to delete user');
       setUsers(users.filter((user) => user.id !== id));
       setMessage('User deleted successfully');
@@ -53,7 +54,7 @@ export default function UsersPage() {
     if (!editingUser) return;
 
     try {
-      const res = await fetch(`http://localhost:4000/users/${editingUser.id}`, {
+   const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/users/${editingUser.id}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(editForm),
