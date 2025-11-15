@@ -11,7 +11,7 @@ app.use(express.json());
 
 // Enable CORS
 app.use(cors({
-  origin: 'http://localhost:3000', // allow your Next.js frontend
+  origin: 'https://user-mangement-ashen.vercel.app', // allow your Next.js frontend
   methods: ['GET', 'POST', 'PUT', 'DELETE'],
 }));
 
